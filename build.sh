@@ -91,7 +91,7 @@ build_sources() {
 
         msg "Building source for ${pkg}";
         run_cmd "chown -R ${makepkg_nonpriv_user}: '${script_dir}/packages/${kernel_name}/${pkg}'"
-        run_cmd "su - ${makepkg_nonpriv_user} -s /bin/sh -c 'cd \"${script_dir}/packages/${kernel_name}/${pkg}\" && makepkg --printsrcinfo > .SRCINFO && makepkg --source'"
+        run_cmd "sudo su - ${makepkg_nonpriv_user} -s /bin/sh -c 'cd \"${script_dir}/packages/${kernel_name}/${pkg}\" && makepkg --printsrcinfo > .SRCINFO && makepkg --source'"
     done
 }
 
@@ -203,10 +203,10 @@ if [[ $# -lt 1 ]]; then
 fi
 
 
-if [[ ${EUID} -ne 0 ]]; then
-    error "This script must be run as root."
-    exit 155;
-fi
+#if [[ ${EUID} -ne 0 ]]; then
+#    error "This script must be run as root."
+#    exit 155;
+#fi
 
 
 for (( a = 0; a < $#; a++ )); do
